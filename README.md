@@ -2,7 +2,7 @@
 
 A signed APT repository for Debian packages rebuilt for
 [homelab](https://github.com/kyleseneker/homelab), served at
-<https://kyleseneker.github.io/apt>.
+<https://kyle.seneker.io/apt>.
 
 | Package | Version | Suite | Reason |
 |---------|---------|-------|--------|
@@ -15,7 +15,7 @@ Install the signing key and check its fingerprint,
 
 ```bash
 sudo install -d -m 0755 /etc/apt/keyrings
-sudo curl -fsSLo /etc/apt/keyrings/kyleseneker-apt.asc https://kyleseneker.github.io/apt/kyleseneker-apt.asc
+sudo curl -fsSLo /etc/apt/keyrings/kyleseneker-apt.asc https://kyle.seneker.io/apt/kyleseneker-apt.asc
 gpg --show-keys /etc/apt/keyrings/kyleseneker-apt.asc
 ```
 
@@ -23,7 +23,7 @@ Add the source in `/etc/apt/sources.list.d/kyleseneker.sources`:
 
 ```text
 Types: deb
-URIs: https://kyleseneker.github.io/apt
+URIs: https://kyle.seneker.io/apt
 Suites: trixie
 Components: main
 Signed-By: /etc/apt/keyrings/kyleseneker-apt.asc
