@@ -1,0 +1,54 @@
+site_name: apt
+site_description: Signed APT repository for Debian packages rebuilt for my homelab
+site_url: https://kyle.seneker.io/apt/
+
+theme:
+  name: material
+  custom_dir: overrides
+  font: false
+  logo: https://kyle.seneker.io/favicon.svg
+  favicon: https://kyle.seneker.io/favicon.svg
+  palette:
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.indexes
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+
+# Colors, fonts and header styles shared with kyle.seneker.io
+extra_css:
+  - https://kyle.seneker.io/shared/site.css
+  - https://kyle.seneker.io/shared/mkdocs.css
+
+extra:
+  homepage: https://kyle.seneker.io/
+  github: https://github.com/kyleseneker/apt
+
+copyright: <a href="https://kyle.seneker.io/">Kyle Seneker</a> · <a href="https://kyle.seneker.io/homelab/">Homelab docs</a>
+
+markdown_extensions:
+  - admonition
+  - pymdownx.superfences
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Setup: setup.md
+  - Publishing: publishing.md
