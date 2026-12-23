@@ -52,6 +52,7 @@ Pin-Priority: 500
 - A push to `main` builds any package whose version is not published yet.
   `scripts/update-repo.sh` adds it to `pool/`, regenerates the indexes and signs
   `InRelease` and `Release.gpg`. The workflow commits the result to `gh-pages`.
-- A published file is never replaced. Change `LOCAL_REVISION` to publish a new build.
+- `index.html` is the landing page. The workflow copies it to `gh-pages` when it changes.
+- A published package file is never replaced. Change `LOCAL_REVISION` to publish a new build.
 - The signing key is ed25519 and expires on 2031-11-13. The private key is the
   `APT_SIGNING_KEY` Actions secret.
