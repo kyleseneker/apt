@@ -3,34 +3,33 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="light dark">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#111213">
     <meta name="description" content="Signed APT repository for Debian packages rebuilt for my homelab.">
-    <title>kyleseneker/apt</title>
-    <style>
-      body {
-        max-width: 38rem;
-        margin: 4rem auto;
-        padding: 0 1.25rem;
-        font: 1rem/1.6 system-ui, sans-serif;
-      }
-      h1 { font-size: 1.5rem; }
-      code { font-size: 0.9em; overflow-wrap: anywhere; }
-    </style>
+    <title>apt | Kyle Seneker</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/shared/site.css">
   </head>
-  <body>
+  <body class="site-single">
+    <header>
+      <div class="site-bar">
+        <a href="/" aria-label="Kyle Seneker home"><img src="/favicon.svg" width="40" height="36" alt=""><span class="name">Kyle Seneker</span></a>
+        <a class="here" href="/apt/">apt</a>
+      </div>
+      <a href="https://github.com/kyleseneker/apt">GitHub ↗</a>
+    </header>
     <main>
       <h1>apt</h1>
-      <p>
+      <p class="lede">
         A signed APT repository for Debian packages rebuilt for
-        <a href="https://kyle.seneker.io/homelab/">my homelab</a>.
+        <a href="/homelab/">my homelab</a>.
         Right now that's NUT, for trixie on amd64.
       </p>
-      <ul>
+      <ul class="buttons">
         <li><a href="https://github.com/kyleseneker/apt#usage">Setup instructions</a></li>
         <li><a href="kyleseneker-apt.asc">Signing key</a></li>
-        <li><a href="https://github.com/kyleseneker/apt">Source</a></li>
       </ul>
-      <p>Key fingerprint: <code>B043 D209 DC86 9A98 ABD2 A7E2 9CD2 4D1B 3352 E76B</code></p>
+      <p><span class="label">Key fingerprint</span> <code>B043 D209 DC86 9A98 ABD2 A7E2 9CD2 4D1B 3352 E76B</code></p>
     </main>
   </body>
 </html>
