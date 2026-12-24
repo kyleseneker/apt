@@ -1,0 +1,18 @@
+.PHONY: help docs docs-serve
+
+help: ## Show this help
+	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
+
+MKDOCS := .docs-venv/bin/mkdocs
+
+# MkDocs gets its own environment, since Homebrew's Python refuses pip install. Needs Python 3.11.
+$(MKDOCS): docs-requirements.txt
+	python3 -m venv --clear .docs-venv
+	.docs-venv/bin/pip install -q --disable-pip-version-check -r docs-requirements.txt
+	@touch $@
+
+docs: $(MKDOCS) ## Build the docs site, failing on a broken link
+	$(MKDOCS) build --strict
+
+docs-serve: $(MKDOCS) ## Serve the docs site locally
+	$(MKDOCS) serve

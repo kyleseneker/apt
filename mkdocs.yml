@@ -43,12 +43,31 @@ copyright: <a href="https://kyle.seneker.io/">Kyle Seneker</a> · <a href="https
 
 markdown_extensions:
   - admonition
-  - pymdownx.superfences
+  - footnotes
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
   - tables
+  - attr_list
+  - md_in_html
   - toc:
       permalink: true
 
+validation:
+  links:
+    anchors: warn
+    unrecognized_links: warn
+
 nav:
   - Home: index.md
-  - Setup: setup.md
-  - Publishing: publishing.md
+  - Getting Started:
+      - Setup: setup.md
+  - Internals:
+      - Publishing: publishing.md

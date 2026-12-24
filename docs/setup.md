@@ -2,7 +2,7 @@
 
 How to install packages from this repository on Debian trixie.
 
-## Signing key
+## Signing Key
 
 Install the signing key and check its fingerprint,
 `B043 D209 DC86 9A98 ABD2  A7E2 9CD2 4D1B 3352 E76B`:
