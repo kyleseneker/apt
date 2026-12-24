@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/kyleseneker/apt/actions/workflows/publish.yml"><img src="https://github.com/kyleseneker/apt/actions/workflows/publish.yml/badge.svg" alt="publish"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/kyleseneker/apt" alt="license"></a>
+  <a href="https://github.com/kyleseneker/apt/actions/workflows/publish.yml"><img src="https://github.com/kyleseneker/apt/actions/workflows/publish.yml/badge.svg" alt="Publish"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/kyleseneker/apt" alt="License"></a>
 </p>
 
 <p align="center">
@@ -23,6 +23,25 @@
 ---
 
 Right now it has NUT, for trixie on amd64. It's served at <https://kyle.seneker.io/apt/>.
+
+## Quick Start
+
+On Debian trixie, add the signing key and the source:
+
+```bash
+sudo install -d -m 0755 /etc/apt/keyrings
+sudo curl -fsSLo /etc/apt/keyrings/kyleseneker-apt.asc https://kyle.seneker.io/apt/kyleseneker-apt.asc
+sudo tee /etc/apt/sources.list.d/kyleseneker.sources > /dev/null <<'EOF'
+Types: deb
+URIs: https://kyle.seneker.io/apt
+Suites: trixie
+Components: main
+Signed-By: /etc/apt/keyrings/kyleseneker-apt.asc
+EOF
+sudo apt update
+```
+
+[Setup](docs/setup.md) has the key's fingerprint to check, and the pinning that keeps apt to the packages you want.
 
 ## Documentation
 
